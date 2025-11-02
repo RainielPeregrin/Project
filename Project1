@@ -1,0 +1,36 @@
+import pandas as pd
+import seaborn as sns
+
+engine=pd.read_csv('/Users/zeth/Documents/Mapua/DS100/engine_performance.csv')
+
+engine.head()
+
+
+sns.pairplot(engine)
+
+x=engine.drop('efficiency_percent',axis=1)
+y=engine['efficiency_percent']
+
+
+from sklearn.model_selection import train_test_split
+
+x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=101)
+
+
+from sklearn.linear_model import LinearRegression
+
+
+model=LinearRegression()
+
+
+model.fit(x_train,y_train)
+
+
+y_pred=model.predict(x_test)
+
+
+
+from sklearn.metrics import r2_score,mean_absolute_error
+
+
+r2_linear=r2_score(y_test,y_pred)
